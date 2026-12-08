@@ -44,9 +44,6 @@ ext = pd.read_csv(PROC / "external_test_curatedcof_corecof.csv")
 MODEL_ORDER = list(bench["model_results"].keys())
 
 
-# ===========================================================================
-# Figure 1 (main): in-distribution vs external R2, all 16 models, with 95% CI
-# ===========================================================================
 def figure_1_model_comparison():
     ind_r2 = [bench["model_results"][m]["in_distribution_grouped_cv"]["R2"] for m in MODEL_ORDER]
     ind_ci = [bench["model_results"][m]["in_distribution_grouped_cv_CI95"]["R2"] for m in MODEL_ORDER]
@@ -95,9 +92,6 @@ def figure_1b_external_model_comparison():
     plt.close(fig)
 
 
-# ===========================================================================
-# Figure 3 (main): parity plots, best model, in-distribution OOF vs external
-# ===========================================================================
 def figure_3_parity():
     import warnings
     warnings.filterwarnings("ignore")
@@ -157,9 +151,6 @@ def figure_3_parity():
     plt.close(fig)
 
 
-# ===========================================================================
-# Figure 4 (SI): feature-group ablation bar chart
-# ===========================================================================
 def figure_4_feature_group_ablation():
     fig, axes = plt.subplots(1, 2, figsize=(6.5, 3.0), sharey=True)
     for ax, model_name in zip(axes, ["HistGradientBoosting", "SVR_RBF"]):
@@ -184,9 +175,6 @@ def figure_4_feature_group_ablation():
     plt.close(fig)
 
 
-# ===========================================================================
-# Figure 5 (SI): offset calibration before/after, per source, 3 models
-# ===========================================================================
 def figure_5_offset_calibration():
     data = phase6["combined_offset_plus_feature_selection"]
     model_names = list(data.keys())
@@ -214,9 +202,6 @@ def figure_5_offset_calibration():
     plt.close(fig)
 
 
-# ===========================================================================
-# Figure 6 (SI): leave-one-linkage-chemistry-out, full vs electronic-only
-# ===========================================================================
 def figure_6_leave_one_linkage_out():
     loo = phase6["leave_one_linkage_out"]
     model_name = "HistGradientBoosting"
@@ -246,9 +231,6 @@ def figure_6_leave_one_linkage_out():
     plt.close(fig)
 
 
-# ===========================================================================
-# Figure 7 (SI): cross-model permutation-importance Spearman correlation heatmap
-# ===========================================================================
 def figure_7_importance_heatmap():
     corr = pd.DataFrame(phase5["permutation_importance_spearman_corr_across_16_models"])
     models_ = list(corr.columns)

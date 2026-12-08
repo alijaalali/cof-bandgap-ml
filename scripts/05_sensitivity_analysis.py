@@ -82,7 +82,7 @@ def build_estimator(name):
     return make_pipeline(StandardScaler(), model) if name in NEEDS_SCALING else model
 
 
-# ---- 1. Residual concentration check (post per-source offset calibration) ----
+# residual concentration after calibration
 rep_models = ["SVR_RBF", "GaussianProcess", "HistGradientBoosting"]
 concentration_report = {}
 for name in rep_models:
@@ -113,7 +113,7 @@ for name in rep_models:
         })
     concentration_report[name] = out_rows
 
-# ---- 2. Cross-model permutation-importance agreement (uniform method for ALL 16 models) ----
+# cross-model permutation importance
 perm_importance_matrix = {}
 for name in MODELS:
     est = build_estimator(name)
@@ -135,7 +135,7 @@ for i in range(len(names_list)):
 mean_rank_across_models = rank_df.mean(axis=1).sort_values()
 consensus_top10 = mean_rank_across_models.head(10).to_dict()
 
-# ---- 3. Feature-group ablation (HistGradientBoosting + SVR_RBF) ----
+# feature-group ablation
 _STRUCTURAL_CANDIDATES = [
     "density", "volume", "n_atoms", "layered", "stack_len", "n_pbc_bonds_cut",
     "n_unique_fragments", "volume_per_atom", "pbc_bond_per_atom",
@@ -144,8 +144,7 @@ _STRUCTURAL_CANDIDATES = [
     "beta_deg", "gamma_deg", "angle_deviation_deg", "n_frac", "b_frac", "o_frac",
     "hetero_frac",
 ]
-# Only keep candidates that actually survived the train/external numeric-
-# intersection in 02_feature_alignment_check.py (e.g. "stack_len" did not).
+# keep only candidates present in the common feature set
 STRUCTURAL = [c for c in _STRUCTURAL_CANDIDATES if c in FEATURES]
 NODE_ELECTRONIC = [c for c in FEATURES if c.startswith("node_") and not c.startswith("nodelinker_")]
 LINKER_ELECTRONIC = [c for c in FEATURES if c.startswith("linker_")]

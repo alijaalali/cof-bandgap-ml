@@ -60,10 +60,6 @@ ext_source = ext["source_database"].values
 is_curated = ext_source == "CURATED-COF"
 
 
-# ===========================================================================
-# Figure 8: band-gap label distribution by source (dataset characterization,
-# not model performance -- unique info vs. every prior figure).
-# ===========================================================================
 def figure_8_label_distributions():
     fig, ax = plt.subplots(figsize=(4.3, 3.2))
     bins = np.linspace(0, 5, 26)
@@ -81,10 +77,6 @@ def figure_8_label_distributions():
     plt.close(fig)
 
 
-# ===========================================================================
-# Figure 9: linkage-chemistry composition of the training set (purely
-# descriptive dataset characterization -- unique).
-# ===========================================================================
 def figure_9_linkage_composition():
     linkage = train["family"].str.split("|").str[0]
     counts = linkage.value_counts().sort_values(ascending=False)
@@ -101,12 +93,6 @@ def figure_9_linkage_composition():
     plt.close(fig)
 
 
-# ===========================================================================
-# Figure 10: per-source SYSTEMATIC BIAS (raw true-pred mean, eV) -- the
-# direct evidence for the label-convention-offset finding. Distinct
-# from Figure 5, which showed only the post-calibration MAE, not the raw
-# bias magnitude that motivated calibration in the first place.
-# ===========================================================================
 def figure_10_systematic_bias():
     data = phase6["combined_offset_plus_feature_selection"]
     model_names = list(data.keys())
@@ -129,11 +115,6 @@ def figure_10_systematic_bias():
     plt.close(fig)
 
 
-# ===========================================================================
-# Figure 11: feature-space novelty distance vs. absolute error (a
-# counter-intuitive negative-correlation finding) -- a scatter never
-# plotted before, showing the actual relationship, not just its summary rho.
-# ===========================================================================
 def figure_11_novelty_vs_error():
     est = HistGradientBoostingRegressor(random_state=0)
     est.fit(X_train, y_train)
@@ -161,11 +142,6 @@ def figure_11_novelty_vs_error():
     return err
 
 
-# ===========================================================================
-# Figure 12: boron-containing vs. boron-free composition, external MAE,
-# 3 models -- composition-dependent generalization, a comparison never
-# plotted; distinct from the novelty scatter above.
-# ===========================================================================
 def figure_12_boron_composition():
     models = {
         "HistGradientBoosting": HistGradientBoostingRegressor(random_state=0),
@@ -200,12 +176,6 @@ def figure_12_boron_composition():
     plt.close(fig)
 
 
-# ===========================================================================
-# Figure 13: consensus top-15 feature ranking (actual ranked bar of WHICH
-# features matter most, pooled over all 16 models) -- distinct from the
-# Figure 7 heatmap, which showed only cross-model AGREEMENT structure, not
-# which features are actually most important.
-# ===========================================================================
 def figure_13_consensus_importance():
     imp_df = pd.read_csv(MODELS_DIR / "permutation_importances_all_models.csv", index_col=0)
     rank_df = imp_df.rank(ascending=False)
@@ -223,11 +193,6 @@ def figure_13_consensus_importance():
     return mean_rank
 
 
-# ===========================================================================
-# Figure 14: residual distribution shape, pre- vs. post-offset-calibration,
-# by source -- shows the SHAPE of the error distribution (skew, spread),
-# information not present in any single MAE/R2 number reported so far.
-# ===========================================================================
 def figure_14_residual_distributions(err_histgbm):
     est = HistGradientBoostingRegressor(random_state=0)
     est.fit(X_train, y_train)
@@ -256,12 +221,6 @@ def figure_14_residual_distributions(err_histgbm):
     plt.close(fig)
 
 
-# ===========================================================================
-# Figure 15: covariate shift in key STRUCTURAL features, train vs. external
-# sources (box plots) -- direct visual evidence for the "structural
-# features drive the transfer failure" finding, grounded in the raw
-# feature values themselves rather than a model-derived R2 number.
-# ===========================================================================
 def figure_15_structural_covariate_shift():
     feats_to_show = ["volume_per_atom", "density", "n_atoms", "o_frac"]
     fig, axes = plt.subplots(1, 4, figsize=(7.0, 3.0))
@@ -285,10 +244,6 @@ def figure_15_structural_covariate_shift():
     plt.close(fig)
 
 
-# ===========================================================================
-# New Table: dataset overview (n, label stats, by source) -- descriptive,
-# never tabulated before.
-# ===========================================================================
 def table_dataset_overview():
     rows = []
     for label, y in [

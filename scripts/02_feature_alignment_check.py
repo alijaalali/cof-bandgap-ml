@@ -21,7 +21,7 @@ non_feature = {
 
 common = sorted((train_cols & ext_cols) - non_feature)
 
-# keep only columns that are numeric (castable to float) in BOTH files for every row
+# keep columns that are numeric in both files
 def is_numeric_everywhere(col, rows):
     for r in rows:
         v = r.get(col, "")

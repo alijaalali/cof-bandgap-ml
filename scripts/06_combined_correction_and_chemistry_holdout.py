@@ -72,7 +72,7 @@ def mae(y, p):
     return float(np.mean(np.abs(y - p)))
 
 
-# ---- Part A: combined "electronic-only features + per-source offset calibration" ----
+# feature selection + offset calibration
 combined_report = {}
 idx_elec = [FEATURES.index(c) for c in ELECTRONIC_PLUS_INTERACTION]
 idx_full = list(range(len(FEATURES)))
@@ -100,7 +100,7 @@ for name, model in MODELS.items():
         }
     combined_report[name] = row
 
-# ---- Part B: leave-one-linkage-chemistry-out, full vs electronic-only features ----
+# leave-one-linkage-chemistry-out
 unique_linkages, counts = np.unique(linkage, return_counts=True)
 eligible = unique_linkages[counts >= 5]  # standing small-n honesty: report but flag thinner ones separately
 all_linkages_detail = dict(zip(unique_linkages.tolist(), counts.tolist()))

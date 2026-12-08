@@ -57,7 +57,7 @@ report = {
         "n_skipped_training_overlap": skipped_overlap,
         "n_final_external_rows": len(merged_external),
         "source_database_breakdown": source_counts,
-        "label_provenance": "DFT band gaps as compiled/reported by Wei et al., J. Phys. Chem. C 2025, 129, 7126 (DOI 10.1021/acs.jpcc.5c01307), drawn from CURATED-COF and additional non-training CoRE-COF v5.0 structures -- NOT this program's own DFT calculation, and NOT Wei et al.'s own ML-predicted values (those are kept separately as wei2025_predicted_bandgap_eV in the manifest, for comparison only).",
+        "label_provenance": "DFT band gaps as compiled/reported by Wei et al., J. Phys. Chem. C 2025, 129, 7126 (DOI 10.1021/acs.jpcc.5c01307), drawn from CURATED-COF and additional non-training CoRE-COF v5.0 structures. Not an independently run DFT calculation, and not Wei et al.'s own ML-predicted values (those are kept separately as wei2025_predicted_bandgap_eV in the manifest, for comparison only).",
     },
 }
 

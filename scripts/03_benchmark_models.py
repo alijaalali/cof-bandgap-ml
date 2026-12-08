@@ -45,18 +45,10 @@ ext = pd.read_csv(PROC / "external_test_curatedcof_corecof.csv")
 X_train_df = train[FEATURES].astype(float)
 X_ext_df = ext[FEATURES].astype(float)
 
-# Several engineered node/linker RATIO and DIFFERENCE features (e.g.
-# gap_ratio_node_linker) are numerically unstable under extrapolation: a
-# near-zero denominator for a handful of external structures produces
-# values up to 500,270 against a training max of 30.8 for the same
-# column, which silently destroys every scale-sensitive model. Fix: clip
-# every feature to the
-# TRAINING distribution's 1st/99th percentile range (bounds fit on
-# training only, applied to both train and external) -- a standard,
-# non-cherry-picked robust-preprocessing step, not a removal of real
-# extrapolation difficulty. 235 of 320 external rows (73%) touch at
-# least one clipped feature, which is itself evidence of genuine,
-# substantial covariate shift, not an artifact of this fix.
+# A few engineered ratio/difference features (e.g. gap_ratio_node_linker)
+# take extreme values on some external rows with a near-zero denominator.
+# Clip every feature to the training distribution's 1st/99th percentile
+# range, bounds fit on training only, applied to both sets.
 p01 = X_train_df.quantile(0.01)
 p99 = X_train_df.quantile(0.99)
 X_train_df = X_train_df.clip(lower=p01, upper=p99, axis=1)
@@ -191,7 +183,7 @@ for name in MODELS:
     print(f"{name:22s}  in-dist R2={in_dist_metrics['R2']:+.3f} MAE={in_dist_metrics['MAE']:.3f}  |  "
           f"ext R2={ext_metrics['R2']:+.3f} MAE={ext_metrics['MAE']:.3f}")
 
-# ---- family-level cluster bootstrap on in-distribution OOF predictions ----
+# family-level cluster bootstrap
 unique_families = np.unique(groups)
 boot_results_indist = {name: [] for name in MODELS}
 for b in range(N_BOOT):
@@ -201,7 +193,7 @@ for b in range(N_BOOT):
         m = compute_metrics(y_train[idx], oof_store[name][idx], y_train)
         boot_results_indist[name].append(m)
 
-# ---- row-level stratified-by-source bootstrap on external predictions ----
+# row-level stratified bootstrap on external predictions
 idx_core = np.where(ext_source == "CoRE-COF v5.0 (CoRE-COFs_DT591-v5.0)")[0]
 idx_curated = np.where(ext_source == "CURATED-COF")[0]
 boot_results_ext = {name: [] for name in MODELS}
@@ -228,7 +220,7 @@ for name in MODELS:
         k: ci_summary(boot_results_ext[name], k) for k in ["MAE", "RMSE", "R2"]
     }
 
-# ---- feature importance agreement across tree-based models ----
+# feature importance agreement across tree-based models
 imp_df = pd.DataFrame(importance_store)
 rank_df = imp_df.rank(ascending=False)
 spearman_corr = rank_df.corr(method="spearman")

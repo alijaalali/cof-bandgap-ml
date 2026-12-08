@@ -19,10 +19,6 @@ with open(MODELS_DIR / "combined_correction_and_chemistry_holdout_results.json")
 
 MODEL_ORDER = list(bench["model_results"].keys())
 
-# ---------------------------------------------------------------------------
-# Table 1 (main text): compact R2/MAE comparison, all 16 models, both
-# conditions, with 95% bootstrap CI on R2.
-# ---------------------------------------------------------------------------
 rows = []
 for name in MODEL_ORDER:
     r = bench["model_results"][name]
@@ -42,10 +38,6 @@ for name in MODEL_ORDER:
 table1 = pd.DataFrame(rows).sort_values("In-dist R2", ascending=False)
 table1.to_csv(TABLES_DIR / "Table1_main_model_comparison.csv", index=False)
 
-# ---------------------------------------------------------------------------
-# Table S1 (SI): full extended 8-metric reference table, both conditions,
-# all 16 models -- the complete metric set per the 2026-12-06 standing rule.
-# ---------------------------------------------------------------------------
 s1_rows = []
 for name in MODEL_ORDER:
     r = bench["model_results"][name]
@@ -58,9 +50,6 @@ for name in MODEL_ORDER:
 table_s1 = pd.DataFrame(s1_rows)
 table_s1.to_csv(TABLES_DIR / "TableS1_full_extended_metrics_all_models.csv", index=False)
 
-# ---------------------------------------------------------------------------
-# Table S2 (SI): per-source external breakdown, full 8-metric set, all models.
-# ---------------------------------------------------------------------------
 s2_rows = []
 for name in MODEL_ORDER:
     by_src = bench["model_results"][name]["external_by_source"]
@@ -71,9 +60,6 @@ for name in MODEL_ORDER:
 table_s2 = pd.DataFrame(s2_rows)
 table_s2.to_csv(TABLES_DIR / "TableS2_per_source_external_breakdown.csv", index=False)
 
-# ---------------------------------------------------------------------------
-# Table S3 (SI): feature-group ablation.
-# ---------------------------------------------------------------------------
 s3_rows = []
 for model_name, groups in phase5["feature_group_ablation"].items():
     for gname, m in groups.items():
@@ -85,9 +71,6 @@ for model_name, groups in phase5["feature_group_ablation"].items():
 table_s3 = pd.DataFrame(s3_rows)
 table_s3.to_csv(TABLES_DIR / "TableS3_feature_group_ablation.csv", index=False)
 
-# ---------------------------------------------------------------------------
-# Table S4 (SI): per-source offset calibration, before/after, full+electronic.
-# ---------------------------------------------------------------------------
 s4_rows = []
 for model_name, feats in phase6["combined_offset_plus_feature_selection"].items():
     for feat_label, m in feats.items():
@@ -103,9 +86,6 @@ for model_name, feats in phase6["combined_offset_plus_feature_selection"].items(
 table_s4 = pd.DataFrame(s4_rows)
 table_s4.to_csv(TABLES_DIR / "TableS4_offset_calibration.csv", index=False)
 
-# ---------------------------------------------------------------------------
-# Table S5 (SI): leave-one-linkage-chemistry-out.
-# ---------------------------------------------------------------------------
 loo = phase6["leave_one_linkage_out"]
 s5_rows = []
 for model_name, feats in loo["results"].items():
@@ -119,9 +99,6 @@ for model_name, feats in loo["results"].items():
 table_s5 = pd.DataFrame(s5_rows)
 table_s5.to_csv(TABLES_DIR / "TableS5_leave_one_linkage_out.csv", index=False)
 
-# ---------------------------------------------------------------------------
-# Table S6 (SI): residual concentration (post-calibration).
-# ---------------------------------------------------------------------------
 s6_rows = []
 for model_name, rows_ in phase5["residual_concentration_post_offset_calibration"].items():
     for row in rows_:

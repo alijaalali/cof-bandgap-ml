@@ -40,6 +40,9 @@ on are included directly in `data/processed/`.
 9. `09_additional_figures_and_tables.py` -- dataset-characterization,
    mechanism, and covariate-shift figures, each showing information not
    duplicated in any other figure.
+10. `10_cross_model_and_family_size_figures.py` -- a three-model view of
+    the chemistry-holdout result, and the training set's chemical-family
+    size distribution.
 
 ## Data
 
