@@ -114,7 +114,7 @@ report = {
     "boron_representation_rates": boron_rate,
 }
 
-with open(OUT / "phase3_failure_diagnosis.json", "w") as f:
+with open(OUT / "failure_mode_diagnosis_results.json", "w") as f:
     json.dump(report, f, indent=2)
 
 print(json.dumps(report, indent=2))

@@ -30,9 +30,9 @@ COLOR_CALIB = "#55A868"
 
 with open(MODELS_DIR / "benchmark_results.json") as f:
     bench = json.load(f)
-with open(MODELS_DIR / "phase5_sensitivity_results.json") as f:
+with open(MODELS_DIR / "sensitivity_analysis_results.json") as f:
     phase5 = json.load(f)
-with open(MODELS_DIR / "phase6_combined_and_loo.json") as f:
+with open(MODELS_DIR / "combined_correction_and_chemistry_holdout_results.json") as f:
     phase6 = json.load(f)
 with open(PROC / "feature_alignment_report.json") as f:
     align = json.load(f)

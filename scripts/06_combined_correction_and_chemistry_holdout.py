@@ -128,7 +128,7 @@ for name, model in MODELS.items():
         loo_report["results"][name][feat_label] = per_linkage
 
 final = {"combined_offset_plus_feature_selection": combined_report, "leave_one_linkage_out": loo_report}
-with open(OUT / "phase6_combined_and_loo.json", "w") as f:
+with open(OUT / "combined_correction_and_chemistry_holdout_results.json", "w") as f:
     json.dump(final, f, indent=2)
 
 print(json.dumps(final, indent=2))

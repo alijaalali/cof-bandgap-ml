@@ -203,7 +203,7 @@ final_report = {
     "feature_group_membership": {k: v for k, v in GROUPS.items() if k != "full_feature_set"},
 }
 
-with open(OUT / "phase5_sensitivity_results.json", "w") as f:
+with open(OUT / "sensitivity_analysis_results.json", "w") as f:
     json.dump(final_report, f, indent=2)
 
 imp_df.to_csv(OUT / "permutation_importances_all_models.csv")

@@ -42,9 +42,9 @@ FEATURES = align["numeric_common_features"]
 
 train = pd.read_csv(PROC / "train_core_cof_v5.csv")
 ext = pd.read_csv(PROC / "external_test_curatedcof_corecof.csv")
-with open(MODELS_DIR / "phase6_combined_and_loo.json") as f:
+with open(MODELS_DIR / "combined_correction_and_chemistry_holdout_results.json") as f:
     phase6 = json.load(f)
-with open(MODELS_DIR / "phase3_failure_diagnosis.json") as f:
+with open(MODELS_DIR / "failure_mode_diagnosis_results.json") as f:
     phase3 = json.load(f)
 
 X_train_df = train[FEATURES].astype(float)

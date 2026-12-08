@@ -12,9 +12,9 @@ METRIC_ORDER = ["MAE", "RMSE", "R2", "MAPE", "SMAPE", "MSLE", "MASE", "MAD"]
 
 with open(MODELS_DIR / "benchmark_results.json") as f:
     bench = json.load(f)
-with open(MODELS_DIR / "phase5_sensitivity_results.json") as f:
+with open(MODELS_DIR / "sensitivity_analysis_results.json") as f:
     phase5 = json.load(f)
-with open(MODELS_DIR / "phase6_combined_and_loo.json") as f:
+with open(MODELS_DIR / "combined_correction_and_chemistry_holdout_results.json") as f:
     phase6 = json.load(f)
 
 MODEL_ORDER = list(bench["model_results"].keys())
