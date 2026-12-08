@@ -1,0 +1,7 @@
+Model,Feature set,Raw external R2,Raw external MAE (eV),After offset R2 (pooled),"After offset MAE (eV, pooled)",Bias_CURATED-COF (eV),Bias_CoRE-COF (eV)
+HistGradientBoosting,full_features,-6.025,1.135,-0.845,0.528,-1.303,-0.509
+HistGradientBoosting,electronic_plus_interaction_only,-3.422,0.854,-1.13,0.576,-0.829,-0.511
+SVR_RBF,full_features,-4.764,1.017,-0.812,0.523,-1.124,-0.521
+SVR_RBF,electronic_plus_interaction_only,-3.466,0.873,-1.039,0.562,-0.836,-0.583
+GaussianProcess,full_features,-4.85,1.045,-0.57,0.486,-1.16,-0.583
+GaussianProcess,electronic_plus_interaction_only,-2.982,0.828,-0.61,0.506,-0.832,-0.559

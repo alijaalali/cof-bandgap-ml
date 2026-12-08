@@ -1,0 +1,11 @@
+Model,Feature group,N features,In-dist R2,External R2
+HistGradientBoosting,structural_only,22,0.305,-6.856
+HistGradientBoosting,node_electronic_only,17,-0.02,-3.056
+HistGradientBoosting,linker_electronic_only,13,0.291,-3.342
+HistGradientBoosting,interaction_only,31,0.235,-3.155
+HistGradientBoosting,full_feature_set,83,0.609,-6.025
+SVR_RBF,structural_only,22,0.212,-8.881
+SVR_RBF,node_electronic_only,17,0.167,-3.599
+SVR_RBF,linker_electronic_only,13,0.239,-3.494
+SVR_RBF,interaction_only,31,0.175,-3.632
+SVR_RBF,full_feature_set,83,0.508,-4.764

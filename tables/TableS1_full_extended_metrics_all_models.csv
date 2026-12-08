@@ -1,0 +1,33 @@
+Model,Condition,MAE,RMSE,R2,MAPE,SMAPE,MSLE,MASE,MAD
+LinearRegression,In-distribution (grouped 5-fold CV),0.7916,1.2716,-0.9903,93.315,36.541,0.1504,1.1045,0.4716
+LinearRegression,External extrapolation (pooled),1.4195,1.7991,-12.3386,98.8615,64.4947,0.2463,1.5952,1.2293
+Ridge,In-distribution (grouped 5-fold CV),0.5683,0.8063,0.1999,99.1117,26.7631,0.0674,0.793,0.4581
+Ridge,External extrapolation (pooled),1.106,1.2828,-5.7814,80.2008,53.4509,0.1732,1.243,1.062
+Lasso,In-distribution (grouped 5-fold CV),0.4816,0.6434,0.4906,92.3281,22.4569,0.0451,0.672,0.4029
+Lasso,External extrapolation (pooled),1.1295,1.2716,-5.6641,83.2205,54.0568,0.1713,1.2693,1.0864
+ElasticNet,In-distribution (grouped 5-fold CV),0.4981,0.6803,0.4303,93.016,23.5778,0.0485,0.695,0.3949
+ElasticNet,External extrapolation (pooled),1.0936,1.2381,-5.3175,80.4781,53.7113,0.1675,1.229,1.0374
+KNN,In-distribution (grouped 5-fold CV),0.5711,0.7361,0.3331,106.4204,26.2391,0.0615,0.7969,0.4754
+KNN,External extrapolation (pooled),1.0592,1.2199,-5.133,80.3548,50.4456,0.1587,1.1904,1.0109
+SVR_RBF,In-distribution (grouped 5-fold CV),0.4523,0.6323,0.5079,90.2431,22.1475,0.0487,0.6311,0.3378
+SVR_RBF,External extrapolation (pooled),1.017,1.1826,-4.7637,76.0889,49.1771,0.1495,1.1429,1.0099
+DecisionTree,In-distribution (grouped 5-fold CV),0.5577,0.7669,0.2762,84.5154,26.4971,0.0637,0.7782,0.3925
+DecisionTree,External extrapolation (pooled),1.172,1.3745,-6.7863,86.5234,54.2841,0.1896,1.3171,1.138
+RandomForest,In-distribution (grouped 5-fold CV),0.4287,0.573,0.5958,85.3354,20.7734,0.0416,0.5983,0.3319
+RandomForest,External extrapolation (pooled),1.1375,1.2924,-5.884,84.3891,52.9351,0.1722,1.2783,1.1782
+ExtraTrees,In-distribution (grouped 5-fold CV),0.4165,0.5897,0.572,93.9782,20.2685,0.0441,0.5812,0.3093
+ExtraTrees,External extrapolation (pooled),1.0828,1.2177,-5.1104,80.9334,51.6477,0.1594,1.2168,1.1201
+GradientBoosting,In-distribution (grouped 5-fold CV),0.419,0.5757,0.592,81.3968,20.5875,0.0405,0.5847,0.2979
+GradientBoosting,External extrapolation (pooled),1.1807,1.3431,-6.4339,86.7136,54.2227,0.1804,1.3269,1.2082
+HistGradientBoosting,In-distribution (grouped 5-fold CV),0.4172,0.5639,0.6087,72.5511,20.3387,0.0368,0.5822,0.3009
+HistGradientBoosting,External extrapolation (pooled),1.1348,1.3056,-6.0249,83.8109,52.4515,0.1729,1.2753,1.1715
+AdaBoost,In-distribution (grouped 5-fold CV),0.4344,0.5916,0.5692,92.9104,20.7697,0.0435,0.6062,0.3226
+AdaBoost,External extrapolation (pooled),1.161,1.2985,-5.9487,86.626,54.307,0.1771,1.3047,1.2276
+XGBoost,In-distribution (grouped 5-fold CV),0.436,0.5893,0.5726,86.8957,21.0982,0.0413,0.6084,0.3507
+XGBoost,External extrapolation (pooled),1.1379,1.3098,-6.0704,83.7235,52.5079,0.1721,1.2788,1.1581
+LightGBM,In-distribution (grouped 5-fold CV),0.4135,0.5651,0.6069,70.9612,20.1439,0.0364,0.5769,0.2957
+LightGBM,External extrapolation (pooled),1.1238,1.293,-5.8902,82.505,52.0527,0.1701,1.2629,1.1592
+MLP,In-distribution (grouped 5-fold CV),0.5738,0.7736,0.2634,121.4081,27.4568,0.0686,0.8007,0.4459
+MLP,External extrapolation (pooled),1.3093,1.5097,-8.3925,95.2931,60.2409,0.2248,1.4714,1.2731
+GaussianProcess,In-distribution (grouped 5-fold CV),0.4472,0.6248,0.5196,91.7251,21.7598,0.0492,0.6241,0.3178
+GaussianProcess,External extrapolation (pooled),1.0446,1.1914,-4.8501,78.7428,50.4422,0.1542,1.1739,1.0664

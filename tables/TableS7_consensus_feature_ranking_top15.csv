@@ -1,0 +1,16 @@
+Feature,Mean rank across 16 models
+linker_charge_std_e,18.6875
+n_pbc_bonds_cut,20.5625
+o_frac,21.4375
+node_dipole_debye,22.3125
+nodelinker_charge_min_e,24.8125
+charge_polarization_node_linker,25.0625
+linker_charge_mean_abs_e,25.6875
+linker_bond_order_max,26.4375
+linker_homo_eV,26.5
+ip_node_minus_linker,27.5
+node_vertical_ip_eV,29.1875
+lumo_node_minus_linker,30.125
+bond_order_pair_minus_mean,31.125
+node_hardness_eV,31.65625
+linker_dipole_debye,31.9375

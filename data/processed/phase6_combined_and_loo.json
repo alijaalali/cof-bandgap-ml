@@ -1,0 +1,447 @@
+{
+  "combined_offset_plus_feature_selection": {
+    "HistGradientBoosting": {
+      "full_features": {
+        "raw_external_R2": -6.024945680254101,
+        "raw_external_MAE": 1.1347925226921451,
+        "after_per_source_offset_R2_pooled": -0.8448565953547018,
+        "after_per_source_offset_MAE_pooled": 0.528485019426463,
+        "per_source_detail": {
+          "CURATED-COF": {
+            "bias_eV": -1.3029337602818076,
+            "r2_after": -0.5813445096036813,
+            "mae_after": 0.4850270466555032
+          },
+          "CoRE-COF v5.0 (CoRE-COFs_DT591-v5.0)": {
+            "bias_eV": -0.5085729943020244,
+            "r2_after": -1.5314028427204085,
+            "mae_after": 0.626930631213739
+          }
+        }
+      },
+      "electronic_plus_interaction_only": {
+        "raw_external_R2": -3.4224521204032277,
+        "raw_external_MAE": 0.8536451077128302,
+        "after_per_source_offset_R2_pooled": -1.130258693195922,
+        "after_per_source_offset_MAE_pooled": 0.5757791535706142,
+        "per_source_detail": {
+          "CURATED-COF": {
+            "bias_eV": -0.8285566093521037,
+            "r2_after": -1.108292383152616,
+            "mae_after": 0.5723468323307982
+          },
+          "CoRE-COF v5.0 (CoRE-COFs_DT591-v5.0)": {
+            "bias_eV": -0.5108963928133812,
+            "r2_after": -1.2694619136936218,
+            "mae_after": 0.5835544118893808
+          }
+        }
+      }
+    },
+    "SVR_RBF": {
+      "full_features": {
+        "raw_external_R2": -4.763718837266232,
+        "raw_external_MAE": 1.0169646049944345,
+        "after_per_source_offset_R2_pooled": -0.8119167333895179,
+        "after_per_source_offset_MAE_pooled": 0.5230201655698398,
+        "per_source_detail": {
+          "CURATED-COF": {
+            "bias_eV": -1.1236515413159816,
+            "r2_after": -0.7269130621413444,
+            "mae_after": 0.5114264012249204
+          },
+          "CoRE-COF v5.0 (CoRE-COFs_DT591-v5.0)": {
+            "bias_eV": -0.5205298153331421,
+            "r2_after": -1.083848791751977,
+            "mae_after": 0.5492835909226162
+          }
+        }
+      },
+      "electronic_plus_interaction_only": {
+        "raw_external_R2": -3.466299423460966,
+        "raw_external_MAE": 0.8727607536925609,
+        "after_per_source_offset_R2_pooled": -1.0386211881321676,
+        "after_per_source_offset_MAE_pooled": 0.5617804637925319,
+        "per_source_detail": {
+          "CURATED-COF": {
+            "bias_eV": -0.8362471388182421,
+            "r2_after": -1.0875194813534788,
+            "mae_after": 0.5753741289973927
+          },
+          "CoRE-COF v5.0 (CoRE-COFs_DT591-v5.0)": {
+            "bias_eV": -0.5825460219866512,
+            "r2_after": -1.0099718296674913,
+            "mae_after": 0.5309866507774393
+          }
+        }
+      }
+    },
+    "GaussianProcess": {
+      "full_features": {
+        "raw_external_R2": -4.8501300629617115,
+        "raw_external_MAE": 1.0445754215765017,
+        "after_per_source_offset_R2_pooled": -0.5704694795572454,
+        "after_per_source_offset_MAE_pooled": 0.4863045884312565,
+        "per_source_detail": {
+          "CURATED-COF": {
+            "bias_eV": -1.1604968046367719,
+            "r2_after": -0.4356155942142068,
+            "mae_after": 0.46611844186083323
+          },
+          "CoRE-COF v5.0 (CoRE-COFs_DT591-v5.0)": {
+            "bias_eV": -0.5831581202011464,
+            "r2_after": -0.9477912101867787,
+            "mae_after": 0.5320323898458886
+          }
+        }
+      },
+      "electronic_plus_interaction_only": {
+        "raw_external_R2": -2.981686587316092,
+        "raw_external_MAE": 0.8283508001105719,
+        "after_per_source_offset_R2_pooled": -0.6100483273248469,
+        "after_per_source_offset_MAE_pooled": 0.5058816942719646,
+        "per_source_detail": {
+          "CURATED-COF": {
+            "bias_eV": -0.8317466075812202,
+            "r2_after": -0.5458449649662611,
+            "mae_after": 0.4952654771306089
+          },
+          "CoRE-COF v5.0 (CoRE-COFs_DT591-v5.0)": {
+            "bias_eV": -0.5585367864297565,
+            "r2_after": -0.82545518835812,
+            "mae_after": 0.5299306759595255
+          }
+        }
+      }
+    }
+  },
+  "leave_one_linkage_out": {
+    "linkage_counts": {
+      "amide_imide": 3,
+      "azine": 9,
+      "boronate": 12,
+      "boronate2": 15,
+      "imine": 54,
+      "none": 89,
+      "triazine_l": 27,
+      "vinylene": 7
+    },
+    "eligible_min_n5": [
+      "azine",
+      "boronate",
+      "boronate2",
+      "imine",
+      "none",
+      "triazine_l",
+      "vinylene"
+    ],
+    "results": {
+      "HistGradientBoosting": {
+        "full_features": {
+          "amide_imide": {
+            "n_held_out": 3,
+            "R2": 0.18466602842040014,
+            "MAE": 0.45415533697681343,
+            "thin_n_lt_5": true
+          },
+          "azine": {
+            "n_held_out": 9,
+            "R2": -0.17068439905570787,
+            "MAE": 0.648380127057089,
+            "thin_n_lt_5": false
+          },
+          "boronate": {
+            "n_held_out": 12,
+            "R2": 0.7996954349754758,
+            "MAE": 0.3782113765827891,
+            "thin_n_lt_5": false
+          },
+          "boronate2": {
+            "n_held_out": 15,
+            "R2": 0.586612649994713,
+            "MAE": 0.4569024956026142,
+            "thin_n_lt_5": false
+          },
+          "imine": {
+            "n_held_out": 54,
+            "R2": 0.3729693510544818,
+            "MAE": 0.441688783426189,
+            "thin_n_lt_5": false
+          },
+          "none": {
+            "n_held_out": 89,
+            "R2": 0.50908679489079,
+            "MAE": 0.5221129584424132,
+            "thin_n_lt_5": false
+          },
+          "triazine_l": {
+            "n_held_out": 27,
+            "R2": 0.5569740877978442,
+            "MAE": 0.3576920336092254,
+            "thin_n_lt_5": false
+          },
+          "vinylene": {
+            "n_held_out": 7,
+            "R2": 0.5283796045143345,
+            "MAE": 0.7554551043385488,
+            "thin_n_lt_5": false
+          }
+        },
+        "electronic_plus_interaction_only": {
+          "amide_imide": {
+            "n_held_out": 3,
+            "R2": -1.0627786221998008,
+            "MAE": 0.6365962654807558,
+            "thin_n_lt_5": true
+          },
+          "azine": {
+            "n_held_out": 9,
+            "R2": -0.11145057465636277,
+            "MAE": 0.5563715966891236,
+            "thin_n_lt_5": false
+          },
+          "boronate": {
+            "n_held_out": 12,
+            "R2": 0.43240660775094975,
+            "MAE": 0.667624586352575,
+            "thin_n_lt_5": false
+          },
+          "boronate2": {
+            "n_held_out": 15,
+            "R2": 0.5203985281411758,
+            "MAE": 0.5405475139571406,
+            "thin_n_lt_5": false
+          },
+          "imine": {
+            "n_held_out": 54,
+            "R2": 0.26471309147543964,
+            "MAE": 0.4592345785031713,
+            "thin_n_lt_5": false
+          },
+          "none": {
+            "n_held_out": 89,
+            "R2": 0.20835008865114402,
+            "MAE": 0.6663153569563839,
+            "thin_n_lt_5": false
+          },
+          "triazine_l": {
+            "n_held_out": 27,
+            "R2": -0.287398439445137,
+            "MAE": 0.6884493474630854,
+            "thin_n_lt_5": false
+          },
+          "vinylene": {
+            "n_held_out": 7,
+            "R2": 0.4431941064509496,
+            "MAE": 0.8084848642393183,
+            "thin_n_lt_5": false
+          }
+        }
+      },
+      "SVR_RBF": {
+        "full_features": {
+          "amide_imide": {
+            "n_held_out": 3,
+            "R2": -1.047493800170551,
+            "MAE": 0.5764816018845955,
+            "thin_n_lt_5": true
+          },
+          "azine": {
+            "n_held_out": 9,
+            "R2": 0.1702552477593403,
+            "MAE": 0.5630967756039718,
+            "thin_n_lt_5": false
+          },
+          "boronate": {
+            "n_held_out": 12,
+            "R2": 0.51527995424244,
+            "MAE": 0.6677835288486387,
+            "thin_n_lt_5": false
+          },
+          "boronate2": {
+            "n_held_out": 15,
+            "R2": 0.6791597481743322,
+            "MAE": 0.42347589767853944,
+            "thin_n_lt_5": false
+          },
+          "imine": {
+            "n_held_out": 54,
+            "R2": 0.5924301090738839,
+            "MAE": 0.3582590766594257,
+            "thin_n_lt_5": false
+          },
+          "none": {
+            "n_held_out": 89,
+            "R2": 0.41070254643811166,
+            "MAE": 0.5405940483448582,
+            "thin_n_lt_5": false
+          },
+          "triazine_l": {
+            "n_held_out": 27,
+            "R2": 0.14125705805684563,
+            "MAE": 0.4599273470584886,
+            "thin_n_lt_5": false
+          },
+          "vinylene": {
+            "n_held_out": 7,
+            "R2": 0.7117879342903874,
+            "MAE": 0.48231469550357925,
+            "thin_n_lt_5": false
+          }
+        },
+        "electronic_plus_interaction_only": {
+          "amide_imide": {
+            "n_held_out": 3,
+            "R2": -0.6727216601713577,
+            "MAE": 0.5078550927538928,
+            "thin_n_lt_5": true
+          },
+          "azine": {
+            "n_held_out": 9,
+            "R2": 0.5897546281360506,
+            "MAE": 0.3895284496801993,
+            "thin_n_lt_5": false
+          },
+          "boronate": {
+            "n_held_out": 12,
+            "R2": 0.5757761149360363,
+            "MAE": 0.6375138721405825,
+            "thin_n_lt_5": false
+          },
+          "boronate2": {
+            "n_held_out": 15,
+            "R2": 0.5660547905238265,
+            "MAE": 0.52164429416128,
+            "thin_n_lt_5": false
+          },
+          "imine": {
+            "n_held_out": 54,
+            "R2": 0.0659342940634422,
+            "MAE": 0.5340200317894763,
+            "thin_n_lt_5": false
+          },
+          "none": {
+            "n_held_out": 89,
+            "R2": 0.2282978563137239,
+            "MAE": 0.6783376189297337,
+            "thin_n_lt_5": false
+          },
+          "triazine_l": {
+            "n_held_out": 27,
+            "R2": -0.6468647514571944,
+            "MAE": 0.7555234615249314,
+            "thin_n_lt_5": false
+          },
+          "vinylene": {
+            "n_held_out": 7,
+            "R2": 0.26463522918991966,
+            "MAE": 0.8858647930421947,
+            "thin_n_lt_5": false
+          }
+        }
+      },
+      "GaussianProcess": {
+        "full_features": {
+          "amide_imide": {
+            "n_held_out": 3,
+            "R2": -0.5170972262344808,
+            "MAE": 0.44097741497754295,
+            "thin_n_lt_5": true
+          },
+          "azine": {
+            "n_held_out": 9,
+            "R2": 0.40155845248084576,
+            "MAE": 0.4720296118727766,
+            "thin_n_lt_5": false
+          },
+          "boronate": {
+            "n_held_out": 12,
+            "R2": 0.49944635501641466,
+            "MAE": 0.6626047015981336,
+            "thin_n_lt_5": false
+          },
+          "boronate2": {
+            "n_held_out": 15,
+            "R2": 0.6140204483593087,
+            "MAE": 0.440811759620753,
+            "thin_n_lt_5": false
+          },
+          "imine": {
+            "n_held_out": 54,
+            "R2": 0.5780600198190466,
+            "MAE": 0.35805874608226024,
+            "thin_n_lt_5": false
+          },
+          "none": {
+            "n_held_out": 89,
+            "R2": 0.43551265155111984,
+            "MAE": 0.5278961391424969,
+            "thin_n_lt_5": false
+          },
+          "triazine_l": {
+            "n_held_out": 27,
+            "R2": 0.22995321714407968,
+            "MAE": 0.43307511029711965,
+            "thin_n_lt_5": false
+          },
+          "vinylene": {
+            "n_held_out": 7,
+            "R2": 0.6526135854966469,
+            "MAE": 0.5468638028973416,
+            "thin_n_lt_5": false
+          }
+        },
+        "electronic_plus_interaction_only": {
+          "amide_imide": {
+            "n_held_out": 3,
+            "R2": -0.11209119599741446,
+            "MAE": 0.3900223537025791,
+            "thin_n_lt_5": true
+          },
+          "azine": {
+            "n_held_out": 9,
+            "R2": 0.41754009121825153,
+            "MAE": 0.412009876417724,
+            "thin_n_lt_5": false
+          },
+          "boronate": {
+            "n_held_out": 12,
+            "R2": 0.5143452780054065,
+            "MAE": 0.6906854086600841,
+            "thin_n_lt_5": false
+          },
+          "boronate2": {
+            "n_held_out": 15,
+            "R2": 0.5600631379424822,
+            "MAE": 0.4957562830293076,
+            "thin_n_lt_5": false
+          },
+          "imine": {
+            "n_held_out": 54,
+            "R2": 0.22978074332273013,
+            "MAE": 0.47326773454664806,
+            "thin_n_lt_5": false
+          },
+          "none": {
+            "n_held_out": 89,
+            "R2": -0.010519129248886427,
+            "MAE": 0.7802356013909669,
+            "thin_n_lt_5": false
+          },
+          "triazine_l": {
+            "n_held_out": 27,
+            "R2": -0.35498754726161064,
+            "MAE": 0.6896627262867923,
+            "thin_n_lt_5": false
+          },
+          "vinylene": {
+            "n_held_out": 7,
+            "R2": 0.3167354545113503,
+            "MAE": 0.7978778420528518,
+            "thin_n_lt_5": false
+          }
+        }
+      }
+    }
+  }
+}

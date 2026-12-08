@@ -1,0 +1,55 @@
+{
+  "novelty_distance_vs_error_correlation": {
+    "SVR_RBF": {
+      "spearman_rho": -0.4459646822722878,
+      "p_value": 4.822870183151674e-17
+    },
+    "GaussianProcess": {
+      "spearman_rho": -0.3833401693375912,
+      "p_value": 1.21399814045479e-12
+    },
+    "HistGradientBoosting": {
+      "spearman_rho": -0.33150836433949554,
+      "p_value": 1.2035287267473536e-09
+    }
+  },
+  "composition_boron_vs_error": {
+    "SVR_RBF": {
+      "n_boron_containing": 65,
+      "n_boron_free": 255,
+      "mae_boron_containing": 0.6022486273965457,
+      "mae_boron_free": 1.12267652085272,
+      "mannwhitney_p": 3.215289599693757e-10
+    },
+    "GaussianProcess": {
+      "n_boron_containing": 65,
+      "n_boron_free": 255,
+      "mae_boron_containing": 0.6053321886388306,
+      "mae_boron_free": 1.156539382913555,
+      "mannwhitney_p": 3.007984900452166e-12
+    },
+    "HistGradientBoosting": {
+      "n_boron_containing": 65,
+      "n_boron_free": 255,
+      "mae_boron_containing": 0.9214353901978745,
+      "mae_boron_free": 1.1891776741122535,
+      "mannwhitney_p": 0.0035399352049886906
+    }
+  },
+  "novelty_by_source": {
+    "CURATED-COF": {
+      "mean_novelty": 0.8818320246382249,
+      "n": 222
+    },
+    "CoRE-COF_v5_nonoverlap": {
+      "mean_novelty": 0.860173895638005,
+      "n": 98
+    },
+    "mannwhitney_p_novelty_diff": 0.577903152724479
+  },
+  "boron_representation_rates": {
+    "train_boron_fraction_of_rows": 0.1527777777777778,
+    "external_CURATED_boron_fraction": 0.21621621621621623,
+    "external_nonoverlap_CoRECOFv5_boron_fraction": 0.17346938775510204
+  }
+}

@@ -1,0 +1,4 @@
+figures_output/
+__pycache__/
+*.pyc
+.venv/

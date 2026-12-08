@@ -1,0 +1,7 @@
+Model,Source,N,Top-10%-rows share of total squared error
+SVR_RBF,CURATED-COF,222,0.445
+SVR_RBF,CoRE-COF v5.0 (CoRE-COFs_DT591-v5.0),98,0.483
+GaussianProcess,CURATED-COF,222,0.447
+GaussianProcess,CoRE-COF v5.0 (CoRE-COFs_DT591-v5.0),98,0.495
+HistGradientBoosting,CURATED-COF,222,0.455
+HistGradientBoosting,CoRE-COF v5.0 (CoRE-COFs_DT591-v5.0),98,0.487

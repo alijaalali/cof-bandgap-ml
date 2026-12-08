@@ -1,0 +1,4 @@
+Set,n,Mean (eV),SD (eV),Min (eV),Max (eV)
+Training (CoRE-COF v5.0),216,2.477,0.903,0.021,4.802
+External: CoRE-COF v5.0 (non-overlapping),98,1.696,0.488,0.73,4.037
+External: CURATED-COF,222,1.578,0.492,0.376,3.525
