@@ -5,7 +5,7 @@ from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 
 fig, ax = plt.subplots(figsize=(16.0, 13.0))
 ax.set_xlim(-0.4, 16.0)
-ax.set_ylim(-0.4, 13.8)
+ax.set_ylim(-0.9, 13.8)
 ax.axis("off")
 
 BLUE = "#2b6cb0"
@@ -96,7 +96,7 @@ arrow((cx6, cy6 - h4b / 2), (cx8 - 2.0, cy8 + h5b / 2), connectionstyle="arc3,ra
 arrow((cx7, cy7 - h4b / 2), (cx8 + 2.0, cy8 + h5b / 2), connectionstyle="arc3,rad=-0.1")
 
 # ---- Bottom row: corroborating robustness checks ----
-y6 = 0.3
+y6 = -0.2
 h6b = 1.85
 _, _, w9, h9, cx9, cy9 = box((0.3, y6), W2, h6b,
     "Model uncertainty does not track\nactual external error ($\\rho=-0.08$,\nnot significant)",
