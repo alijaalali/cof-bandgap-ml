@@ -1,0 +1,75 @@
+{
+  "uq_calibration": {
+    "spearman_rho": -0.08378695871544424,
+    "spearman_p": 0.1347599358771174,
+    "mae_all": 1.1375046437500012,
+    "mae_retained_after_discarding_30pct_most_uncertain": 1.1642189136904773,
+    "r2_all": -5.883998625432024,
+    "r2_retained_after_discarding_30pct_most_uncertain": -6.794655749330539,
+    "deciles": [
+      {
+        "decile_most_to_least_uncertain": 0,
+        "mean_uncertainty": 0.9302029924312216,
+        "mean_abs_error": 0.9734019479166686
+      },
+      {
+        "decile_most_to_least_uncertain": 1,
+        "mean_uncertainty": 0.8067548668141208,
+        "mean_abs_error": 1.0318934062500027
+      },
+      {
+        "decile_most_to_least_uncertain": 2,
+        "mean_uncertainty": 0.7360928890356493,
+        "mean_abs_error": 1.2202186875000005
+      },
+      {
+        "decile_most_to_least_uncertain": 3,
+        "mean_uncertainty": 0.6818491373786635,
+        "mean_abs_error": 1.2478271145833342
+      },
+      {
+        "decile_most_to_least_uncertain": 4,
+        "mean_uncertainty": 0.6348575420160596,
+        "mean_abs_error": 1.1720597916666673
+      },
+      {
+        "decile_most_to_least_uncertain": 5,
+        "mean_uncertainty": 0.5884153653648239,
+        "mean_abs_error": 1.167915229166667
+      },
+      {
+        "decile_most_to_least_uncertain": 6,
+        "mean_uncertainty": 0.5517679755456795,
+        "mean_abs_error": 1.1569205937500011
+      },
+      {
+        "decile_most_to_least_uncertain": 7,
+        "mean_uncertainty": 0.5204297781276189,
+        "mean_abs_error": 1.0552602916666682
+      },
+      {
+        "decile_most_to_least_uncertain": 8,
+        "mean_uncertainty": 0.4791049951053489,
+        "mean_abs_error": 1.1399612916666686
+      },
+      {
+        "decile_most_to_least_uncertain": 9,
+        "mean_uncertainty": 0.3794707447870851,
+        "mean_abs_error": 1.2095880833333346
+      }
+    ]
+  },
+  "influence_cleaning": {
+    "n_train": 216,
+    "n_flagged_top1pct": 3,
+    "flagged_names": [
+      268,
+      15,
+      290
+    ],
+    "mae_external_with_flagged": 1.1375046437500012,
+    "r2_external_with_flagged": -5.883998625432024,
+    "mae_external_without_flagged": 1.1947093895833347,
+    "r2_external_without_flagged": -6.265602927667592
+  }
+}

@@ -33,7 +33,7 @@ on are included directly in `data/processed/`.
    feature selection and per-source offset calibration compound, and
    runs a leave-one-linkage-chemistry-out extrapolation test using only
    the training data.
-7. `07_generate_tables.py` -- compiles the manuscript tables from the
+7. `07_generate_tables.py` -- compiles the summary tables from the
    saved results above.
 8. `08_generate_figures.py` -- the core benchmark, parity, ablation,
    calibration, and chemistry-holdout figures.
@@ -43,6 +43,10 @@ on are included directly in `data/processed/`.
 10. `10_cross_model_and_family_size_figures.py` -- a three-model view of
     the chemistry-holdout result, and the training set's chemical-family
     size distribution.
+11. `11_uq_and_influence.py` -- RandomForest tree-spread uncertainty
+    calibration against actual external error, and a Cook's-distance
+    influence-cleaning check, refitting with the most influential
+    training structures removed.
 
 ## Data
 
@@ -53,10 +57,10 @@ on are included directly in `data/processed/`.
   DFT band-gap labels independently reported by Wei et al. (2025).
 - `data/processed/*.json` -- the full numeric results of every analysis
   listed above, which `07_generate_tables.py` and the figure scripts read
-  directly (nothing in the manuscript tables/figures is recomputed from
-  a different source than what is here).
-- `tables/*.csv` -- every table used in the manuscript and its
-  Supporting Information, in the same form.
+  directly (nothing in the output tables/figures is recomputed from a
+  different source than what is here).
+- `tables/*.csv` -- every summary table this pipeline produces, in the
+  same form.
 
 ## Environment
 
@@ -65,7 +69,6 @@ matplotlib. No commercial software was used.
 
 ## Data and Software Availability
 
-See the manuscript's Data and Software Availability section for the
-full statement. In short: all data and software used are free, open,
-and already public; nothing proprietary or confidential was used or is
-required to reproduce any number, table, or figure reported.
+All data and software used here are free, open, and already public;
+nothing proprietary or confidential was used or is required to reproduce
+any number, table, or figure in this repository.
