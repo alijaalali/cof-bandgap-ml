@@ -41,10 +41,11 @@ def arrow(p0, p1, color=ARROW_COLOR, lw=3.2, connectionstyle="arc3,rad=0.0"):
 # ---- Row 1: two datasets ----
 y1 = 11.9
 h1 = 1.5
-_, _, w1, hh1, cx1, cy1 = box((0.3, y1), 7.4, h1,
+W2, G2 = 7.15, 1.1
+_, _, w1, hh1, cx1, cy1 = box((0.3, y1), W2, h1,
     "Training: 216 CoRE-COF v5.0 structures\nreal DFT band gaps, 72 chemical families",
     BLUE, fontsize=14.5)
-_, _, w2, hh2, cx2, cy2 = box((8.3, y1), 7.4, h1,
+_, _, w2, hh2, cx2, cy2 = box((0.3 + W2 + G2, y1), W2, h1,
     "External test: 320 independently labeled\nstructures (98 CoRE-COF v5.0 + 222 CURATED-COF)",
     BLUE, fontsize=14.5)
 
@@ -61,10 +62,10 @@ arrow((cx2, cy2 - h1 / 2), (cx3 + 1.8, cy3 + h2b / 2), connectionstyle="arc3,rad
 # ---- Row 3: in-distribution vs collapse ----
 y3 = 7.3
 h3b = 1.6
-_, _, w4, h4, cx4, cy4 = box((0.3, y3), 7.4, h3b,
+_, _, w4, h4, cx4, cy4 = box((0.3, y3), W2, h3b,
     "In-distribution: R$^2$=0.609\n(matches prior single-model report)",
     GREEN, fontsize=15)
-_, _, w5, h5, cx5, cy5 = box((8.3, y3), 7.4, h3b,
+_, _, w5, h5, cx5, cy5 = box((0.3 + W2 + G2, y3), W2, h3b,
     "External: every model collapses\n($R^2$ as low as $-12.3$)",
     RED, fontsize=15)
 
@@ -74,10 +75,10 @@ arrow((cx3 + 1.5, cy3 - h2b / 2), (cx5, cy5 + h3b / 2), connectionstyle="arc3,ra
 # ---- Row 4: two mechanisms ----
 y4 = 5.0
 h4b = 1.6
-_, _, w6, h6, cx6, cy6 = box((0.3, y4), 7.4, h4b,
+_, _, w6, h6, cx6, cy6 = box((0.3, y4), W2, h4b,
     "Label-convention offset:\na single per-source constant\nhalves external MAE",
     GOLD, fontsize=14.5)
-_, _, w7, h7, cx7, cy7 = box((8.3, y4), 7.4, h4b,
+_, _, w7, h7, cx7, cy7 = box((0.3 + W2 + G2, y4), W2, h4b,
     "Structural/compositional-descriptor\noverfit: removing them roughly\ndoubles external $R^2$",
     GOLD, fontsize=14.5)
 
@@ -97,10 +98,10 @@ arrow((cx7, cy7 - h4b / 2), (cx8 + 2.0, cy8 + h5b / 2), connectionstyle="arc3,ra
 # ---- Bottom row: corroborating robustness checks ----
 y6 = 0.3
 h6b = 1.85
-_, _, w9, h9, cx9, cy9 = box((0.3, y6), 7.4, h6b,
+_, _, w9, h9, cx9, cy9 = box((0.3, y6), W2, h6b,
     "Model uncertainty does not track\nactual external error ($\\rho=-0.08$,\nnot significant)",
     DARKBLUE, fontsize=14)
-_, _, w10, h10, cx10, cy10 = box((8.3, y6), 7.4, h6b,
+_, _, w10, h10, cx10, cy10 = box((0.3 + W2 + G2, y6), W2, h6b,
     "Removing the most influential\ntraining points does not\nnarrow the collapse",
     DARKBLUE, fontsize=14)
 
