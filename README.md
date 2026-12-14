@@ -47,6 +47,7 @@ on are included directly in `data/processed/`.
     calibration against actual external error, and a Cook's-distance
     influence-cleaning check, refitting with the most influential
     training structures removed.
+12. `12_schematic_figure.py` -- produces the study-design overview figure.
 
 ## Data
 
